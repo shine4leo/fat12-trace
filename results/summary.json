@@ -14,6 +14,11 @@
       "different": 2,
       "blocked": 1
     },
+    "records": {
+      "exact": 4,
+      "different": 0,
+      "blocked": 2
+    },
     "tsk": {
       "exact": 3,
       "different": 3,

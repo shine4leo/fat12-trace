@@ -6,6 +6,15 @@ It records the exact byte ranges behind each candidate. A 350-byte export from
 the test volume illustrates why length alone is misleading: the old directory
 entry describes REUSE.TXT, but the bytes now belong to NEW.TXT.
 
+## What changed since [33040c6](https://github.com/shine4leo/fat12-trace/tree/33040c6)
+
+The first implementation would take cluster 7 after 6 because it was free.
+The lost file actually continued in cluster 8. [records.py](records.py)
+infers a counter from the surviving first cluster, checks potential fragments
+in both directions and preserves a [decision log](results/records.json).
+[verify.py](verify.py) checks exported bytes against the source image without
+running the recovery algorithm again. Both programs work without TSK.
+
 ## Run locally
 
 Python 3.11 or newer, standard library only. Use new directory names on each run.
@@ -13,7 +22,8 @@ Python 3.11 or newer, standard library only. Use new directory names on each run
 ```sh
 python3 -m unittest -v
 python3 experiment.py demo
-python3 tracefat.py demo/after.img review --skip-allocated
+python3 tracefat.py demo/after.img review --records
+python3 verify.py demo/after.img review
 ```
 
 Open **review/index.html** locally. The JSON manifest records the raw entry,
@@ -25,8 +35,31 @@ load the answer key. Do not execute recovered files.
 For a separate volume copy, run `python3 tracefat.py volume.img new-directory`.
 Default strict mode requires adjacent free clusters. The optional
 `--skip-allocated` mode tries later free clusters across a busy gap.
-Both modes refuse a busy start cluster. Neither mode can verify a historical
-chain from free space alone. If a run fails, discard that output directory.
+All modes refuse a busy start cluster. Free space alone cannot establish the
+historical chain. If a run fails, discard that output directory.
+
+## How record mode decides
+
+1. For a multi-cluster file, learn the LF or CRLF row width from the first
+   cluster. Require at least four complete printable ASCII rows of 5–128 bytes,
+   one fixed-width decimal field increasing by one (up to 12 digits) and
+   consistent delimiters. The model uses constant columns as literals and
+   allows printable bytes in columns that varied during training.
+2. At each fragment boundary, search within 32 clusters on either side of
+   the previous choice. Exclude occupied and already selected clusters.
+   Check all bytes at their logical row offsets, including partial rows.
+   Require at least two complete sequence numbers per additional fragment.
+3. Continue only on a unique local match. On a tie, missing match, short
+   tail or unsupported format, withhold the entire multi-cluster export.
+   The search is greedy, without backtracking. It handles at most 64 clusters
+   per file and 4096 bytes per cluster, with a 128 MiB candidate budget per scan.
+   Single-cluster candidates use the allocation check alone and are marked
+   `single_unverified`.
+4. Copy only bytes present in the image. The counter model never writes
+   missing text. Expand **Search** in the HTML page to see matching clusters.
+   The verifier checks the supplied image, root fields, allocation state,
+   offsets, digests and actual bytes. It shares the FAT parser. It cannot
+   authenticate a manifest, prove historical ownership or recover erased data.
 
 ## Reproduce the baseline
 
@@ -49,26 +82,29 @@ From this repository in the same shell:
 python3 experiment.py trial --tsk
 python3 -m unittest -v
 diff results/results.csv trial/results.csv
+python3 verify.py trial/after.img trial/records
+python3 benchmark.py trial/bench --tsk
+diff results/stress.csv trial/bench/stress.csv
 fls -d trial/after.img
 icat trial/before.img 5 > trial/original.bin
 icat -r trial/after.img 5 > trial/candidate.bin
 cmp trial/original.bin trial/candidate.bin
 ```
 
-An empty diff is expected. The final cmp deliberately shows a difference at
+Both diffs should be empty. The final cmp deliberately shows a difference at
 byte 513 (one-based), equivalent to offset 512 in results.csv (zero-based).
 Without TSK only the external comparison test is skipped.
 
 ## Observations on six controlled cases
 
-| Original | Original clusters | Strict | Skip allocated | icat -r |
-| --- | --- | --- | --- | --- |
-| NOTE.TXT | 2 | exact | exact | exact |
-| LEDGER.CSV | 3, 4, 5 | exact | exact | exact |
-| SPLIT.TXT | 6, 8 | different | different | different |
-| ERASE.TXT | 9, 10 | different | different | different |
-| REUSE.TXT | 11 | blocked | blocked | different |
-| BRIDGE.TXT | 12, 14 | blocked | exact | exact |
+| Original | Original clusters | Strict | Skip allocated | Records | icat -r |
+| --- | --- | --- | --- | --- | --- |
+| NOTE.TXT | 2 | exact | exact | exact | exact |
+| LEDGER.CSV | 3, 4, 5 | exact | exact | exact | exact |
+| SPLIT.TXT | 6, 8 | different | different | exact | different |
+| ERASE.TXT | 9, 10 | different | different | blocked | different |
+| REUSE.TXT | 11 | blocked | blocked | blocked | different |
+| BRIDGE.TXT | 12, 14 | blocked | exact | exact | exact |
 
 The gap at cluster 7 is free, so there is no allocation cue to skip it.
 Cluster 10 was zeroed. Cluster 11 belongs to NEW.TXT and cluster 13 to
@@ -86,6 +122,29 @@ expected lengths. Three outputs matched the original bytes.
   directory records. It rechecks the image digest after candidate export.
 - [experiment.py](experiment.py) compares outputs with pre-deletion bytes and
   checks the original files independently with icat when TSK is enabled.
+
+## Stress test on a second format
+
+[benchmark.py](benchmark.py) builds 100 one-file images with ten paired
+seeds for each of ten conditions. The new log format has a six-digit counter,
+changing measurements and different row widths. A binary control uses random
+bytes. See [per-file comparisons](results/stress.csv) and
+[per-condition counts](results/stress.json). TSK checks every original
+before running recovery against the corresponding post-deletion image.
+
+| Method | Exact | Different | No export |
+| --- | ---: | ---: | ---: |
+| Skip allocated | 30 | 70 | 0 |
+| Records | 40 | 10 | 50 |
+| TSK 4.15.0 | 30 | 70 | 0 |
+
+Record mode gained 30 exact recoveries across forward gaps, backward gaps
+and three-cluster turns. It lost 20 on short tails and binary files.
+It withheld exports when two plausible tails survived. When only a
+lookalike with different readings survived, it selected the wrong tail
+in all ten trials. A unique local match is a hypothesis. Treat all outputs
+as candidates. This balanced synthetic design cannot estimate prevalence
+or expected performance on real disks.
 
 ## Scope and sources
 

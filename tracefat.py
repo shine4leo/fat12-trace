@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import struct
 
+import records
+
 MAX_BYTES = 64 * 1024 * 1024
 
 
@@ -110,14 +112,22 @@ def render(report):
         label = escape(repr(e['name'])[1:-1])
         output = (f'<a href="{e["output"]}">{label}</a>' if digest else label)
         blocked = ', '.join(str(x['cluster']) for x in e['conflicts'])
+        details = ''
+        audit = e.get('audit', {})
+        if 'width' in audit:
+            steps = ''.join(
+                f"<li>Offset {step['offset']}, {step['tested']} free clusters tested, "
+                f"matches {step['matches']}</li>" for step in audit['steps'])
+            details = (f"<details><summary>Search</summary>{audit['width']} bytes per row, "
+                       f"first counter {audit['initial']}<ul>{steps}</ul></details>")
         rows.append(f"<tr><td>{e['slot']}</td><td>{output}</td><td>{e['offset']}</td>"
-                    f"<td>{e['size']}</td><td>{e['status']}</td><td>{blocked or '-'}</td>"
+                    f"<td>{e['size']}</td><td>{e['status']}{details}</td><td>{blocked or '-'}</td>"
                     f"<td>{', '.join(map(str, e['clusters'])) or '-'}</td>"
                     f"<td><code>{digest or '-'}</code></td></tr>")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <title>FAT12 Trace | Deleted entries</title>
 <style>body{{font:16px system-ui;color:#17314a;margin:4%}}h1,a{{color:#006c65}}
-table{{border-collapse:collapse;width:100%}}th,td{{padding:12px;text-align:left;
+table{{border-collapse:collapse;width:100%}}summary{{cursor:pointer;color:#006c65}}th,td{{padding:12px;text-align:left;
 border-bottom:1px solid #c8d6da}}th{{background:#edf5f5}}code{{overflow-wrap:anywhere}}
 td:last-child{{max-width:17em}}small{{color:#49647b}}</style>
 <h1>FAT12 Trace</h1><p>{len(rows)} deleted entries &middot; {report['mode']} mode
@@ -126,22 +136,36 @@ td:last-child{{max-width:17em}}small{{color:#49647b}}</style>
 <p>Input digest unchanged after export. All files are unverified candidates.
 A leading ? denotes a lost byte. Offsets are in bytes from volume start.</p>
 <table><thead><tr><th>Slot</th><th>Short name</th><th>Entry offset</th>
-<th>Bytes</th><th>Status</th><th>Conflicts</th><th>Read clusters</th>
+<th>Bytes</th><th>Status</th><th>Excluded</th><th>Read clusters</th>
 <th>Candidate SHA-256</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 <p><a href="manifest.json">Full manifest with source byte ranges</a></p></html>"""
 
 
-def scan(image, out, skip=False):
+def scan(image, out, skip=False, *, record_mode=False):
+    if skip and record_mode:
+        raise ValueError("choose one recovery mode")
     data = read_image(image)
     g = layout(data)
     report = dict(image_sha256=sha(data), layout=asdict(g),
-                  mode='skip' if skip else 'strict', entries=[])
+                  mode='records' if record_mode else ('skip' if skip else 'strict'), entries=[])
     out.mkdir(parents=True, exist_ok=False)
     budget = 2 * len(data)
     steps = 65536  # cap cumulative manifest size for repeated or overlapping records
+    remaining = [128 * 1024 * 1024]  # maximum candidate bytes tested per image
+
+    def block(n):
+        offset = g.data_start + (n - 2) * g.cluster_size
+        return data[offset:offset+g.cluster_size]
+
     for e in entries(data, g):
         if steps <= 0:
             status, clusters, conflicts = 'output_limit', [], []
+        elif record_mode:
+            status, clusters, conflicts, audit = records.recover(
+                e['start'], e['size'], g.cluster_size, g.last_cluster, block,
+                lambda n: fat_value(data, g, n), remaining)
+            e['audit'] = audit
+            steps -= len(audit['steps']) + len(conflicts) + 1
         else:
             status, clusters, conflicts = plan(data, g, e['start'], e['size'], skip)
             steps -= len(clusters) + len(conflicts)
@@ -173,11 +197,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('image', type=Path)
     parser.add_argument('output', type=Path, help='new directory')
-    parser.add_argument('--skip-allocated', action='store_true',
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--records', action='store_true',
+                       help='search both directions for uniquely matching numbered records')
+    modes.add_argument('--skip-allocated', action='store_true',
                         help='try later free clusters across gaps, never a busy start')
     args = parser.parse_args()
     try:
-        result = scan(args.image, args.output, args.skip_allocated)
+        result = scan(args.image, args.output, args.skip_allocated, record_mode=args.records)
     except (ValueError, OSError) as error:
         parser.exit(1, f"Scan failed: {error}\n")
     for row in result['entries']:

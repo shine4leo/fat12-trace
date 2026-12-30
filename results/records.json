@@ -1,0 +1,300 @@
+{
+  "image_sha256": "8c5a94edf0b9252d409c07650fcc90dc178ff79a7f33e2cd80b300f45bb9ff56",
+  "layout": {
+    "sector_size": 512,
+    "cluster_size": 512,
+    "fat_start": 512,
+    "fat_length": 4608,
+    "root_start": 9728,
+    "root_entries": 224,
+    "data_start": 16896,
+    "last_cluster": 2848
+  },
+  "mode": "records",
+  "entries": [
+    {
+      "slot": 0,
+      "offset": 9728,
+      "name": "?OTE.TXT",
+      "entry_hex": "e54f5445202020205458542000000000000000000000c04b225c020089000000",
+      "start": 2,
+      "size": 137,
+      "audit": {
+        "radius": 32,
+        "steps": []
+      },
+      "status": "single_unverified",
+      "clusters": [
+        2
+      ],
+      "conflicts": [],
+      "ranges": [
+        {
+          "offset": 16896,
+          "length": 137
+        }
+      ],
+      "output": "slot-0000.bin",
+      "sha256": "a7d4c9f1023d0996b80e5992741a8ac223471145dc1dfb9e2fde54a5395b043f"
+    },
+    {
+      "slot": 1,
+      "offset": 9760,
+      "name": "?EDGER.CSV",
+      "entry_hex": "e5454447455220204353562000000000000000000000c04b225c0300ad040000",
+      "start": 3,
+      "size": 1197,
+      "audit": {
+        "radius": 32,
+        "steps": [
+          {
+            "offset": 512,
+            "length": 512,
+            "window": [
+              2,
+              35
+            ],
+            "tested": 31,
+            "matches": [
+              4
+            ]
+          },
+          {
+            "offset": 1024,
+            "length": 173,
+            "window": [
+              2,
+              36
+            ],
+            "tested": 31,
+            "matches": [
+              5
+            ]
+          }
+        ],
+        "width": 46,
+        "initial": 0,
+        "training_rows": 11,
+        "sequence_columns": [
+          20,
+          24
+        ]
+      },
+      "status": "record_match",
+      "clusters": [
+        3,
+        4,
+        5
+      ],
+      "conflicts": [
+        {
+          "cluster": 11,
+          "value": 4095
+        },
+        {
+          "cluster": 13,
+          "value": 4095
+        }
+      ],
+      "ranges": [
+        {
+          "offset": 17408,
+          "length": 512
+        },
+        {
+          "offset": 17920,
+          "length": 512
+        },
+        {
+          "offset": 18432,
+          "length": 173
+        }
+      ],
+      "output": "slot-0001.bin",
+      "sha256": "2514a80bd5091df85c5f6621749c1e753c77ea6ad0d8e126357d2f49f5fe560e"
+    },
+    {
+      "slot": 2,
+      "offset": 9792,
+      "name": "?PLIT.TXT",
+      "entry_hex": "e5504c49542020205458542000000000000000000000c04b225c060020030000",
+      "start": 6,
+      "size": 800,
+      "audit": {
+        "radius": 32,
+        "steps": [
+          {
+            "offset": 512,
+            "length": 288,
+            "window": [
+              2,
+              38
+            ],
+            "tested": 34,
+            "matches": [
+              8
+            ]
+          }
+        ],
+        "width": 45,
+        "initial": 0,
+        "training_rows": 11,
+        "sequence_columns": [
+          19,
+          23
+        ]
+      },
+      "status": "record_match",
+      "clusters": [
+        6,
+        8
+      ],
+      "conflicts": [
+        {
+          "cluster": 11,
+          "value": 4095
+        },
+        {
+          "cluster": 13,
+          "value": 4095
+        }
+      ],
+      "ranges": [
+        {
+          "offset": 18944,
+          "length": 512
+        },
+        {
+          "offset": 19968,
+          "length": 288
+        }
+      ],
+      "output": "slot-0002.bin",
+      "sha256": "39ea42abce61e1b6cdd9a17bf460bf006c3e5cbef13ad65fdb2e3283cc3c12a3"
+    },
+    {
+      "slot": 3,
+      "offset": 9824,
+      "name": "?RASE.TXT",
+      "entry_hex": "e5524153452020205458542000000000000000000000c04b225c0900da020000",
+      "start": 9,
+      "size": 730,
+      "audit": {
+        "radius": 32,
+        "steps": [
+          {
+            "offset": 512,
+            "length": 218,
+            "window": [
+              2,
+              41
+            ],
+            "tested": 37,
+            "matches": []
+          }
+        ],
+        "width": 45,
+        "initial": 0,
+        "training_rows": 11,
+        "sequence_columns": [
+          19,
+          23
+        ]
+      },
+      "status": "no_match",
+      "clusters": [],
+      "conflicts": [
+        {
+          "cluster": 11,
+          "value": 4095
+        },
+        {
+          "cluster": 13,
+          "value": 4095
+        }
+      ],
+      "ranges": []
+    },
+    {
+      "slot": 4,
+      "offset": 9856,
+      "name": "?EUSE.TXT",
+      "entry_hex": "e5455553452020205458542000000000000000000000c04b225c0b005e010000",
+      "start": 11,
+      "size": 350,
+      "audit": {
+        "radius": 32,
+        "steps": []
+      },
+      "status": "blocked",
+      "clusters": [],
+      "conflicts": [
+        {
+          "cluster": 11,
+          "value": 4095
+        }
+      ],
+      "ranges": []
+    },
+    {
+      "slot": 5,
+      "offset": 9888,
+      "name": "?RIDGE.TXT",
+      "entry_hex": "e5524944474520205458542000000000000000000000c04b225c0c0048030000",
+      "start": 12,
+      "size": 840,
+      "audit": {
+        "radius": 32,
+        "steps": [
+          {
+            "offset": 512,
+            "length": 328,
+            "window": [
+              2,
+              44
+            ],
+            "tested": 40,
+            "matches": [
+              14
+            ]
+          }
+        ],
+        "width": 46,
+        "initial": 0,
+        "training_rows": 11,
+        "sequence_columns": [
+          20,
+          24
+        ]
+      },
+      "status": "record_match",
+      "clusters": [
+        12,
+        14
+      ],
+      "conflicts": [
+        {
+          "cluster": 11,
+          "value": 4095
+        },
+        {
+          "cluster": 13,
+          "value": 4095
+        }
+      ],
+      "ranges": [
+        {
+          "offset": 22016,
+          "length": 512
+        },
+        {
+          "offset": 23040,
+          "length": 328
+        }
+      ],
+      "output": "slot-0005.bin",
+      "sha256": "051743b86a87d4052f8f4f79f28c2f130c1586b21f0fcd07029079d0dda60894"
+    }
+  ],
+  "image_sha256_after": "8c5a94edf0b9252d409c07650fcc90dc178ff79a7f33e2cd80b300f45bb9ff56"
+}

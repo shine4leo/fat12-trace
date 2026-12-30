@@ -29,6 +29,7 @@ def evaluate(root, tsk=False):
     before, after = root / 'before.img', root / 'after.img'
     digests = {p.name: sha(p.read_bytes()) for p in (before, after)}
     reports = {mode: scan(after, root / mode, mode == 'skip') for mode in ('strict', 'skip')}
+    reports['records'] = scan(after, root / 'records', record_mode=True)
     methods = {key: {e['slot']: (root / key / e['output']).read_bytes()
                      for e in rep['entries'] if 'output' in e} for key, rep in reports.items()}
     if tsk:

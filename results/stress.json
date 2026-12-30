@@ -1,0 +1,127 @@
+{
+  "adjacent": {
+    "skip": {
+      "exact": 10
+    },
+    "records": {
+      "exact": 10
+    },
+    "tsk": {
+      "exact": 10
+    }
+  },
+  "gap": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "exact": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "backward": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "exact": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "zigzag": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "exact": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "ambiguous": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "blocked": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "erased": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "blocked": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "substitute": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "different": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "short": {
+    "skip": {
+      "exact": 10
+    },
+    "records": {
+      "blocked": 10
+    },
+    "tsk": {
+      "exact": 10
+    }
+  },
+  "distant": {
+    "skip": {
+      "different": 10
+    },
+    "records": {
+      "blocked": 10
+    },
+    "tsk": {
+      "different": 10
+    }
+  },
+  "binary": {
+    "skip": {
+      "exact": 10
+    },
+    "records": {
+      "blocked": 10
+    },
+    "tsk": {
+      "exact": 10
+    }
+  },
+  "all": {
+    "skip": {
+      "exact": 30,
+      "different": 70
+    },
+    "records": {
+      "exact": 40,
+      "blocked": 50,
+      "different": 10
+    },
+    "tsk": {
+      "exact": 30,
+      "different": 70
+    }
+  }
+}
