@@ -1,0 +1,155 @@
+{
+  "image_sha256": "8c5a94edf0b9252d409c07650fcc90dc178ff79a7f33e2cd80b300f45bb9ff56",
+  "layout": {
+    "sector_size": 512,
+    "cluster_size": 512,
+    "fat_start": 512,
+    "fat_length": 4608,
+    "root_start": 9728,
+    "root_entries": 224,
+    "data_start": 16896,
+    "last_cluster": 2848
+  },
+  "mode": "strict",
+  "entries": [
+    {
+      "slot": 0,
+      "offset": 9728,
+      "name": "?OTE.TXT",
+      "entry_hex": "e54f5445202020205458542000000000000000000000c04b225c020089000000",
+      "start": 2,
+      "size": 137,
+      "status": "contiguous",
+      "clusters": [
+        2
+      ],
+      "conflicts": [],
+      "ranges": [
+        {
+          "offset": 16896,
+          "length": 137
+        }
+      ],
+      "output": "slot-0000.bin",
+      "sha256": "a7d4c9f1023d0996b80e5992741a8ac223471145dc1dfb9e2fde54a5395b043f"
+    },
+    {
+      "slot": 1,
+      "offset": 9760,
+      "name": "?EDGER.CSV",
+      "entry_hex": "e5454447455220204353562000000000000000000000c04b225c0300ad040000",
+      "start": 3,
+      "size": 1197,
+      "status": "contiguous",
+      "clusters": [
+        3,
+        4,
+        5
+      ],
+      "conflicts": [],
+      "ranges": [
+        {
+          "offset": 17408,
+          "length": 512
+        },
+        {
+          "offset": 17920,
+          "length": 512
+        },
+        {
+          "offset": 18432,
+          "length": 173
+        }
+      ],
+      "output": "slot-0001.bin",
+      "sha256": "2514a80bd5091df85c5f6621749c1e753c77ea6ad0d8e126357d2f49f5fe560e"
+    },
+    {
+      "slot": 2,
+      "offset": 9792,
+      "name": "?PLIT.TXT",
+      "entry_hex": "e5504c49542020205458542000000000000000000000c04b225c060020030000",
+      "start": 6,
+      "size": 800,
+      "status": "contiguous",
+      "clusters": [
+        6,
+        7
+      ],
+      "conflicts": [],
+      "ranges": [
+        {
+          "offset": 18944,
+          "length": 512
+        },
+        {
+          "offset": 19456,
+          "length": 288
+        }
+      ],
+      "output": "slot-0002.bin",
+      "sha256": "42d4f0132109cb60cf393435b1faccee7b16e39f6a33a7cd0c13c9036ac1e89c"
+    },
+    {
+      "slot": 3,
+      "offset": 9824,
+      "name": "?RASE.TXT",
+      "entry_hex": "e5524153452020205458542000000000000000000000c04b225c0900da020000",
+      "start": 9,
+      "size": 730,
+      "status": "contiguous",
+      "clusters": [
+        9,
+        10
+      ],
+      "conflicts": [],
+      "ranges": [
+        {
+          "offset": 20480,
+          "length": 512
+        },
+        {
+          "offset": 20992,
+          "length": 218
+        }
+      ],
+      "output": "slot-0003.bin",
+      "sha256": "73463f814a84477634d91a600103e5c9f06933423ebcca1487270ca77ba51674"
+    },
+    {
+      "slot": 4,
+      "offset": 9856,
+      "name": "?EUSE.TXT",
+      "entry_hex": "e5455553452020205458542000000000000000000000c04b225c0b005e010000",
+      "start": 11,
+      "size": 350,
+      "status": "blocked",
+      "clusters": [],
+      "conflicts": [
+        {
+          "cluster": 11,
+          "value": 4095
+        }
+      ],
+      "ranges": []
+    },
+    {
+      "slot": 5,
+      "offset": 9888,
+      "name": "?RIDGE.TXT",
+      "entry_hex": "e5524944474520205458542000000000000000000000c04b225c0c0048030000",
+      "start": 12,
+      "size": 840,
+      "status": "blocked",
+      "clusters": [],
+      "conflicts": [
+        {
+          "cluster": 13,
+          "value": 4095
+        }
+      ],
+      "ranges": []
+    }
+  ],
+  "image_sha256_after": "8c5a94edf0b9252d409c07650fcc90dc178ff79a7f33e2cd80b300f45bb9ff56"
+}

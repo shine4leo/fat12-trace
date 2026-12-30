@@ -1,0 +1,24 @@
+{
+  "images": {
+    "before.img": "28431802acd129682963dfc1ab0c55cd2357cc3f610c1a51d5eacc92f5e6de0e",
+    "after.img": "8c5a94edf0b9252d409c07650fcc90dc178ff79a7f33e2cd80b300f45bb9ff56"
+  },
+  "methods": {
+    "strict": {
+      "exact": 2,
+      "different": 2,
+      "blocked": 2
+    },
+    "skip": {
+      "exact": 3,
+      "different": 2,
+      "blocked": 1
+    },
+    "tsk": {
+      "exact": 3,
+      "different": 3,
+      "blocked": 0
+    }
+  },
+  "baseline": "The Sleuth Kit ver 4.15.0"
+}

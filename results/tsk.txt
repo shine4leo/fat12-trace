@@ -1,0 +1,19 @@
+The Sleuth Kit ver 4.15.0
+r/r 3:	NOTE.TXT
+r/r 4:	LEDGER.CSV
+r/r 5:	SPLIT.TXT
+r/r 6:	ERASE.TXT
+r/r 7:	REUSE.TXT
+r/r 8:	BRIDGE.TXT
+r/r 9:	ACTIVE.TXT
+v/v 45779:	$MBR
+v/v 45780:	$FAT1
+v/v 45781:	$FAT2
+V/V 45782:	$OrphanFiles
+
+r/r * 3:	_OTE.TXT
+r/r * 4:	_EDGER.CSV
+r/r * 5:	_PLIT.TXT
+r/r * 6:	_RASE.TXT
+r/r * 7:	_EUSE.TXT
+r/r * 8:	_RIDGE.TXT

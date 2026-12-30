@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.img
+*.bin
+.DS_Store
+demo/
+sample/
+review/
+trial/

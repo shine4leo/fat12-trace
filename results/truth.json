@@ -1,0 +1,55 @@
+{
+  "0": {
+    "name": "NOTE.TXT",
+    "size": 137,
+    "chain": [
+      2
+    ],
+    "sha256": "a7d4c9f1023d0996b80e5992741a8ac223471145dc1dfb9e2fde54a5395b043f"
+  },
+  "1": {
+    "name": "LEDGER.CSV",
+    "size": 1197,
+    "chain": [
+      3,
+      4,
+      5
+    ],
+    "sha256": "2514a80bd5091df85c5f6621749c1e753c77ea6ad0d8e126357d2f49f5fe560e"
+  },
+  "2": {
+    "name": "SPLIT.TXT",
+    "size": 800,
+    "chain": [
+      6,
+      8
+    ],
+    "sha256": "39ea42abce61e1b6cdd9a17bf460bf006c3e5cbef13ad65fdb2e3283cc3c12a3"
+  },
+  "3": {
+    "name": "ERASE.TXT",
+    "size": 730,
+    "chain": [
+      9,
+      10
+    ],
+    "sha256": "f9178f26d54418aeb45fe07b24423e7fe383a4ae85edd51c32d6c62cebf6c0ec"
+  },
+  "4": {
+    "name": "REUSE.TXT",
+    "size": 350,
+    "chain": [
+      11
+    ],
+    "sha256": "5ddf27cc7634c6cc3ea9a0f86a2d7be67304b9101e5d3e96f488e8f44770bc43"
+  },
+  "5": {
+    "name": "BRIDGE.TXT",
+    "size": 840,
+    "chain": [
+      12,
+      14
+    ],
+    "sha256": "051743b86a87d4052f8f4f79f28c2f130c1586b21f0fcd07029079d0dda60894"
+  }
+}
